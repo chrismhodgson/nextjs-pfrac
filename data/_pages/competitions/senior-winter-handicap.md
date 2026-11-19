@@ -16,7 +16,7 @@ From 2022 the competition has been named after Philip Senior, who died in 2020. 
 | 1    | 10 September | Jim Simpson   | 27      |
 | 2    | 1 October    | John Howsham  | 26      |
 | 3    | 15 October   | Steve Sanders | 20      |
-| 4    | 5 November   |               |         |
+| 4    | 5 November   | David Arthur  | 19      |
 | 5    | 19 November  |               |         |
 | 6    | 10 December  |               |         |
 
