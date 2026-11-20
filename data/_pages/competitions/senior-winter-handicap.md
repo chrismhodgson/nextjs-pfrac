@@ -17,7 +17,7 @@ From 2022 the competition has been named after Philip Senior, who died in 2020. 
 | 2    | 1 October    | John Howsham  | 26      |
 | 3    | 15 October   | Steve Sanders | 20      |
 | 4    | 5 November   | David Arthur  | 19      |
-| 5    | 19 November  |               |         |
+| 5    | 26 November  |               |         |
 | 6    | 10 December  |               |         |
 
 [The route](https://pfrac.co.uk/static/images/maps/winter-handicap.png) is approximately 4½ miles with about 600 feet of ascent. It starts from [Penistone Leisure Centre](https://maps.app.goo.gl/HVB75oP8BDZY4eDZ6) and runs up to the windmills, back to the main road, up Rockside and back to the leisure centre, or in reverse of this. Odd numbered races go in a clockwise direction (ie up Rockside first) and even numbered races go in an anti-clockwise direction (ie up the steps and past the Crystal Palace pub first).
