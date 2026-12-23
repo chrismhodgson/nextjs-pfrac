@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import PageLayout from '@/layouts/PageLayout.astro'
+import SectionPageLayout from '@/layouts/SectionPageLayout.astro'
+import RaceDetails from '@/components/RaceDetails.astro'
+import { getSectionMenu } from '@/lib/getSectionMenu'
+
+/**
+ * Sections whose pages show a section menu and a header image.
+ */
+const SECTIONS_WITH_MENU = ['about', 'competitions', 'races']
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages')
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page, menu: getSectionMenu(pages, page.id) },
+  }))
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>
+  menu: ReturnType<typeof getSectionMenu>
+}
+
+const { page, menu } = Astro.props
+const { Content } = await render(page)
+const section = page.id.split('/')[0]
+const isRacePage = section === 'races'
+const data = page.data
+---
+
+{SECTIONS_WITH_MENU.includes(section) ? (
+  <SectionPageLayout title={data.title} header={data.header} menu={menu} currentId={page.id}>
+    {isRacePage && (
+      <RaceDetails
+        slot="before"
+        details={[
+          { label: 'Start Date/Time', value: data.start_date_time },
+          { label: 'Category', value: data.category },
+          { label: 'Distance', value: data.distance },
+          { label: 'Organiser', value: data.organiser },
+        ]}
+      />
+    )}
+    <Content />
+    {isRacePage && (
+      <div slot="after">
+        <RaceDetails details={[{ label: 'Entry', value: data.entry }]} />
+        {data.strava_url && (
+          <dl class="pb-2">
+            <dt class="py-1">Strava Map</dt>
+            <dd>
+              <iframe
+                title="Strava map"
+                src={data.strava_url}
+                style="width: 100%; height: 400px; display: block"
+              />
+            </dd>
+          </dl>
+        )}
+      </div>
+    )}
+  </SectionPageLayout>
+) : (
+  <PageLayout title={data.title}>
+    <Content />
+  </PageLayout>
+)}

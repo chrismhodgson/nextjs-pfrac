@@ -1,0 +1,21 @@
+---
+/**
+ * Definition list of race facts, such as start time and distance. Empty values are left out.
+ */
+interface Props {
+  details: { label: string; value?: string }[]
+}
+
+const filledDetails = Astro.props.details.filter((detail) => detail.value?.trim())
+---
+
+{filledDetails.length > 0 && (
+  <dl class="pb-2">
+    {filledDetails.map((detail) => (
+      <>
+        <dt class="pt-1">{detail.label}</dt>
+        <dd class="text-gray-500 dark:text-gray-400">{detail.value}</dd>
+      </>
+    ))}
+  </dl>
+)}

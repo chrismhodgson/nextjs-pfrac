@@ -1,0 +1,89 @@
+---
+import type { SectionMenuItem } from '@/lib/getSectionMenu'
+
+/**
+ * Menu of the other pages in a section, such as Races, Competitions or About.
+ * On small screens it shows as a closed dropdown with the current page name.
+ * On medium screens and up it shows as a full list. The current page is highlighted.
+ */
+interface Props {
+  menu: SectionMenuItem[]
+  currentId: string
+}
+
+const { menu, currentId } = Astro.props
+const currentItem = menu.find((item) => item.id === currentId)
+
+const itemClassName = (isCurrent: boolean) =>
+  isCurrent
+    ? 'block font-semibold text-primary-600 dark:text-primary-400 border-l-4 border-primary-500 pl-3 -ml-4 md:ml-0'
+    : 'block dark:text-primary-400 dark:hover:text-primary-300'
+---
+
+<nav aria-label="Section menu" data-section-menu>
+  <button
+    type="button"
+    class="md:hidden flex items-center justify-between w-full px-4 py-3 rounded-md border border-gray-200 dark:border-gray-700 text-left"
+    aria-expanded="false"
+    aria-controls="section-menu-list"
+  >
+    <span>
+      <span class="block text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+        Section Menu
+      </span>
+      <span class="font-semibold">{currentItem ? currentItem.title : 'Choose a page'}</span>
+    </span>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      class="w-5 h-5 transform transition-transform"
+      aria-hidden="true"
+      data-section-menu-arrow
+    >
+      <path
+        fill-rule="evenodd"
+        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+        clip-rule="evenodd"
+      ></path>
+    </svg>
+  </button>
+
+  <h3 class="hidden md:block text-sm pb-3 uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+    Section Menu
+  </h3>
+
+  <ul
+    id="section-menu-list"
+    class="hidden md:block mt-2 md:mt-0 max-h-80 md:max-h-none overflow-y-auto md:overflow-visible px-4 md:px-0 border md:border-0 rounded-md border-gray-200 dark:border-gray-700"
+  >
+    {menu.map((item) => {
+      const isCurrent = item.id === currentId
+      return (
+        <li class="py-2 border-b last:border-b-0 md:last:border-b border-gray-200 dark:border-gray-700">
+          <a
+            href={`/${item.id}`}
+            class={itemClassName(isCurrent)}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            {item.title}
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+</nav>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-section-menu]')
+  const button = menu?.querySelector<HTMLButtonElement>('button[aria-expanded]')
+  const list = menu?.querySelector<HTMLElement>('#section-menu-list')
+  const arrow = menu?.querySelector('[data-section-menu-arrow]')
+
+  button?.addEventListener('click', () => {
+    const isOpen = button.getAttribute('aria-expanded') === 'true'
+    button.setAttribute('aria-expanded', String(!isOpen))
+    list?.classList.toggle('hidden', isOpen)
+    arrow?.classList.toggle('rotate-180', !isOpen)
+  })
+</script>

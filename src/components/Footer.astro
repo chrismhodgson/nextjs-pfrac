@@ -1,0 +1,23 @@
+---
+import { siteMetadata } from '@/data/siteMetadata'
+---
+
+<footer>
+  <div class="flex flex-col items-center mt-10">
+    <div class="flex pb-5 space-x-2 text-sm text-gray-500 dark:text-gray-400">
+      <div>
+        {`© ${new Date().getFullYear()} `}
+        <a href="/" class="whitespace-nowrap dark:text-primary-400 dark:hover:text-primary-300">
+          {siteMetadata.title}
+        </a>
+        <span class="text-xs px-1">|</span>
+        <a
+          href="/calendar"
+          class="whitespace-nowrap dark:text-primary-400 dark:hover:text-primary-300"
+        >
+          Calendar
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

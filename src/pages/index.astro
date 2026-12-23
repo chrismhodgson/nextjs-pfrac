@@ -1,0 +1,123 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import { siteMetadata } from '@/data/siteMetadata'
+import { homepageSections } from '@/data/homepageSections'
+import { featuredRaces } from '@/data/featuredRaces'
+import { getPublishedArticles } from '@/lib/getPublishedArticles'
+import { formatDate } from '@/lib/formatDate'
+import { sortRacesByNextMonth } from '@/lib/sortRacesByNextMonth'
+
+const MAX_ARTICLES = 6
+const MAX_ARTICLES_ON_MOBILE = 3
+
+const latestArticles = (await getPublishedArticles()).slice(0, MAX_ARTICLES)
+// The site is rebuilt on each content change, so the race order is set at build time.
+const sortedRaces = sortRacesByNextMonth(featuredRaces, new Date())
+const quickLinkClassName =
+  'text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300'
+---
+
+<BaseLayout title={siteMetadata.title}>
+  <header class="sm:pb-6">
+    <PageTitle>Penistone Footpath Runners &amp; AC</PageTitle>
+    <img
+      src="/static/images/headers/home.jpg"
+      width="1024"
+      height="210"
+      alt="Penistone Footpath Runners (PFRAC)"
+    />
+  </header>
+
+  <section class="my-6 sm:mt-0 p-5 rounded-md bg-gray-100 dark:bg-gray-800">
+    <h2 class="text-xl font-semibold pb-2">Run with us</h2>
+    <p class="dark:text-gray-300">
+      We train at 6:30pm on Tuesdays at Penistone Church Football Club, for all abilities and
+      juniors aged 12 and over. There is also a smaller seniors session at 6:30pm on Thursdays. You
+      are welcome to try the club out before you join.
+    </p>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 pt-3 font-medium">
+      <a href="/about/training" class={quickLinkClassName}>
+        Training &rarr;
+      </a>
+      <a href="/about/juniors" class={quickLinkClassName}>
+        Juniors &rarr;
+      </a>
+      <a href="/about/membership" class={quickLinkClassName}>
+        Membership &rarr;
+      </a>
+    </div>
+  </section>
+
+  <div class="sm:grid sm:grid-cols-2 sm:gap-x-10">
+    <div class="sm:col-span-1">
+      <h3 class="text-2xl my-4">Latest News</h3>
+
+      {latestArticles.map((article, index) => (
+        <div
+          class:list={[
+            'py-3 border-b border-gray-200 dark:border-gray-700',
+            { 'hidden sm:block': index >= MAX_ARTICLES_ON_MOBILE },
+          ]}
+        >
+          <a
+            href={`/news/${article.id}`}
+            class="text-md dark:text-primary-400 dark:hover:text-primary-300"
+          >
+            {article.data.title}
+          </a>
+          <dl>
+            <dd class="pt-0.5 text-sm dark:text-gray-400">
+              <time datetime={article.data.date.toISOString()}>
+                {formatDate(article.data.date)}
+              </time>
+            </dd>
+          </dl>
+        </div>
+      ))}
+
+      <div class="pt-3">
+        <a href="/news" class={`font-medium ${quickLinkClassName}`}>
+          More news &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="sm:col-span-1 border-t border-gray-200 pt-8 sm:pt-0 mt-4 sm:border-t-0 dark:border-gray-400">
+      <h3 class="text-2xl mb-4">Featured Races</h3>
+
+      <div class="sm:grid sm:grid-cols-2">
+        {sortedRaces.map((race) => (
+          <div class="py-3 sm:pt-0 sm:pb-6 border-b sm:border-b-0 border-gray-200 dark:border-gray-700">
+            <a href={race.href} class="text-lg dark:text-primary-400 dark:hover:text-primary-300">
+              {race.title}
+            </a>
+            <div class="sm:hidden text-sm text-gray-600 dark:text-gray-400">
+              {race.month} &middot; {race.category} &middot; {race.distance}
+            </div>
+            <div class="hidden sm:block pt-2 text-sm dark:text-gray-400">
+              Month: {race.month}
+              <br />
+              Category: {race.category}
+              <br />
+              Distance: {race.distance}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-2 sm:mt-14 py-4 border-t border-b border-gray-200 dark:border-gray-400">
+    <div class="sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-10">
+      {homepageSections.map((section) => (
+        <div class="py-4 sm:p-2">
+          <a href={section.href} class="dark:text-primary-400 dark:hover:text-primary-300">
+            <div class="text-lg pb-2">{section.title}</div>
+          </a>
+          <div class="dark:text-gray-400">{section.description}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

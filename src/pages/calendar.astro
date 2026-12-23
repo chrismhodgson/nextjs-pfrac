@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import { siteMetadata } from '@/data/siteMetadata'
+
+const calendarSource = 'NjVoaTZubzJzZGs2bnYybGthMjI2dDU0ajhAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ'
+---
+
+<BaseLayout title={`Calendar - ${siteMetadata.title}`}>
+  <header class="text-center pb-10">
+    <PageTitle>Calendar</PageTitle>
+  </header>
+
+  <div class="pb-5">
+    Some instructions on
+    <a href="/help/calendar" class="dark:text-primary-400 dark:hover:text-primary-300 pl-2">
+      How to add the PFRAC Calendar to Google Calendar
+    </a>
+  </div>
+
+  <div class="iframe-screen">
+    <iframe
+      title="Club calendar"
+      src={`https://calendar.google.com/calendar/embed?height=600&wkst=1&bgcolor=%23ffffff&ctz=Europe%2FLondon&showTitle=0&showTz=0&hl=en_GB&src=${calendarSource}&color=%23E67C73`}
+      style="width: 100%; height: 600px; display: block"
+    ></iframe>
+  </div>
+  <div class="iframe-mobile">
+    <iframe
+      title="Club calendar agenda"
+      src={`https://calendar.google.com/calendar/embed?height=600&wkst=1&bgcolor=%23ffffff&ctz=Europe%2FLondon&showTitle=0&showDate=0&showPrint=0&showTz=0&mode=AGENDA&hl=en_GB&src=${calendarSource}&color=%23E67C73`}
+      style="width: 100%; height: 600px; display: block"
+    ></iframe>
+  </div>
+</BaseLayout>

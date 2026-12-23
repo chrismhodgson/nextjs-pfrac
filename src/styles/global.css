@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.task-list-item::before {
+  @apply hidden;
+}
+
+/* https://stackoverflow.com/questions/61083813/how-to-avoid-internal-autofill-selected-style-to-be-applied */
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  transition:
+    background-color 600000s 0s,
+    color 600000s 0s;
+}
+
+.iframe-screen {
+  display: block;
+}
+.iframe-mobile {
+  display: none;
+}
+@media screen and (max-width: 667px) {
+  .iframe-screen {
+    display: none;
+  }
+  .iframe-mobile {
+    display: block;
+  }
+}
