@@ -3,7 +3,7 @@ import SectionContainer from '@/components/SectionContainer'
 import { BlogSEO } from '@/components/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
-import Link from '@/components/Link'
+import SectionMenu from '@/components/SectionMenu'
 import Image from '@/components/Image'
 
 export default function AboutPagesLayout({ frontMatter, children, menu }) {
@@ -25,28 +25,11 @@ export default function AboutPagesLayout({ frontMatter, children, menu }) {
             />
           </header>
 
-          <div className="sm:grid sm:grid-cols-8 sm:gap-x-6">
-            <div className="sm:col-span-3 pb-10">
-              <h3 className="text-sm pb-3 uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
-                Section Menu
-              </h3>
-              <ul>
-                {menu.map((item) => (
-                  <li
-                    key={item.slug}
-                    className="py-2 border-b border-gray-200 dark:border-gray-700"
-                  >
-                    <Link
-                      href={'/' + item.slug}
-                      className="dark:text-primary-400 dark:hover:text-primary-300"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <div className="md:grid md:grid-cols-8 md:gap-x-6">
+            <div className="md:col-span-3 pb-6 md:pb-10">
+              <SectionMenu menu={menu} currentSlug={frontMatter.slug} />
             </div>
-            <div className="sm:col-span-5 pb-8 prose dark:prose-dark">{children}</div>
+            <div className="md:col-span-5 pb-8 prose dark:prose-dark">{children}</div>
           </div>
         </div>
       </article>
