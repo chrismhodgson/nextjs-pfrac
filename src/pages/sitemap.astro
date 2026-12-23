@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import { siteMetadata } from '@/data/siteMetadata'
+
+const pages = (await getCollection('pages')).sort((firstPage, secondPage) =>
+  firstPage.id.localeCompare(secondPage.id)
+)
+---
+
+<BaseLayout title={`Sitemap - ${siteMetadata.title}`}>
+  <header class="text-center pb-10">
+    <PageTitle>Sitemap</PageTitle>
+  </header>
+  <ul>
+    {pages.map((page) => (
+      <li class="py-0">
+        <a href={`/${page.id}`} class="text-gray-900 dark:text-gray-100">
+          {page.data.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

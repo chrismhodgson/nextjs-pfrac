@@ -1,77 +1,30 @@
-# Nextjs personal website
+# PFRAC website
 
-Based on the [tailwind-nextjs-starter-blog](https://github.com/timlrx/tailwind-nextjs-starter-blog)
+The website for Penistone Footpath Runners & AC, at https://pfrac.co.uk. It is built with [Astro](https://astro.build) and Tailwind CSS, and Netlify hosts it.
 
 ## Development
 
-First, run the development server:
+You need Node.js 24. If you use nvm, run `nvm use` in the project folder.
 
-```bash
-npm start
-# or
-npm run dev
-```
+1. Run `npm install`.
+2. Run `npm run dev`.
+3. Open http://localhost:4321.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `npm run build` to type-check the project and build the site into `dist`.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Content
 
-## Extend / Customize
+Club members edit the content in Netlify CMS at `/pfrac-admin`. The CMS writes Markdown files to these folders:
 
-`data/siteMetadata.js` - contains most of the site related information which should be modified for a user's need.
+- `data/_articles`: news articles. The file name, without `.md`, is the URL under `/news/`.
+- `data/_pages`: pages. The file path, without `.md`, is the URL. For example, `data/_pages/about/training.md` is `/about/training`.
 
-`data/authors/default.md` - default author information (required). Additional authors can be added as files in `data/authors`.
+Pages in `about`, `competitions` and `races` show a section menu. The `order` field in the front matter sets the menu order.
 
-`data/headerNavLinks.js` - navigation links.
+## Code layout
 
-`data/blog` - replace with your own blog posts.
-
-`public/static` - store assets such as images and favicons.
-
-`tailwind.config.js` and `css/tailwind.css` - contain the tailwind stylesheet which can be modified to change the overall look and feel of the site.
-
-`layouts` - main templates used in pages.
-
-`pages` - pages to route to. Read the [Next.js documentation](https://nextjs.org/docs) for more information
-
-## Post
-
-### Frontmatter
-
-Frontmatter follows [Hugo's standards](https://gohugo.io/content-management/front-matter/).
-
-Currently 7 fields are supported.
-
-```
-title (required)
-date (required)
-tags (required, can be empty array)
-lastmod (optional)
-draft (optional)
-summary (optional)
-images (optional, if none provided defaults to socialBanner in siteMetadata config)
-authors (optional list which should correspond to the file names in `data/authors`. Uses `default` if none is specified)
-layout (optional list which should correspond to the file names in `data/layouts`)
-```
-
-Here's an example of a post's frontmatter:
-
-```
----
-title: 'Introducing Tailwind Nexjs Starter Blog'
-date: '2021-01-12'
-lastmod: '2021-01-18'
-tags: ['next-js', 'tailwind', 'guide']
-draft: false
-summary: 'Looking for a performant, out of the box template, with all the best in web technology to support your blogging needs? Checkout the Tailwind Nextjs Starter Blog template.'
-images: ['/static/images/canada/mountains.jpg', '/static/images/canada/toronto.jpg']
-authors: ['default', 'sparrowhawk']
-layout: PostLayout
----
-```
-
-### Compose
-
-Run `node ./scripts/compose.js` to bootstrap a new post.
-
-Follow the interactive prompt to generate a post with pre-filled front matter.
+- `src/content.config.ts`: the content collections and their front matter fields.
+- `src/pages`: the routes, the RSS feeds (`feed.xml`) and the XML sitemap.
+- `src/layouts` and `src/components`: page templates.
+- `src/data`: site settings, navigation links and the featured races on the homepage.
+- `public/static`: images, results files and other files served as they are.

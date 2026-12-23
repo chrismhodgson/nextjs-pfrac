@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import ArticleLayout from '@/layouts/ArticleLayout.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import { getPublishedArticles } from '@/lib/getPublishedArticles'
+
+export async function getStaticPaths() {
+  const publishedArticles = await getPublishedArticles()
+  const allArticles = await getCollection('articles')
+  return allArticles.map((article) => {
+    const articleIndex = publishedArticles.findIndex(
+      (publishedArticle) => publishedArticle.id === article.id
+    )
+    return {
+      params: { slug: article.id },
+      props: {
+        article,
+        // The list is newest first, so the previous (older) article comes after this one.
+        previousArticle: articleIndex >= 0 ? publishedArticles[articleIndex + 1] : undefined,
+        nextArticle: articleIndex > 0 ? publishedArticles[articleIndex - 1] : undefined,
+      },
+    }
+  })
+}
+
+interface Props {
+  article: CollectionEntry<'articles'>
+  previousArticle?: CollectionEntry<'articles'>
+  nextArticle?: CollectionEntry<'articles'>
+}
+
+const { article, previousArticle, nextArticle } = Astro.props
+const { Content } = await render(article)
+---
+
+{article.data.draft ? (
+  <BaseLayout title="Under construction">
+    <div class="mt-24 text-center">
+      <PageTitle>Under Construction</PageTitle>
+    </div>
+  </BaseLayout>
+) : (
+  <ArticleLayout article={article} previousArticle={previousArticle} nextArticle={nextArticle}>
+    <Content />
+  </ArticleLayout>
+)}

@@ -1,0 +1,159 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { formatDate } from '@/lib/formatDate'
+import Pagination from './Pagination.astro'
+
+/**
+ * List of news articles with a search box.
+ * The search runs in the browser over `articles`. With no search text, the list shows `displayArticles`.
+ */
+interface Props {
+  title: string
+  /**
+   * Every article that the search covers.
+   */
+  articles: CollectionEntry<'articles'>[]
+  /**
+   * Articles to show when there is no search text. Defaults to `articles`.
+   */
+  displayArticles?: CollectionEntry<'articles'>[]
+  pagination?: { currentPage: number; totalPages: number }
+}
+
+const { title, articles, displayArticles = articles, pagination } = Astro.props
+
+const toListItem = (article: CollectionEntry<'articles'>) => ({
+  url: `/news/${article.id}`,
+  title: article.data.title,
+  isoDate: article.data.date.toISOString(),
+  displayDate: formatDate(article.data.date),
+  searchText: [article.data.title, article.data.summary ?? '', ...article.data.tags]
+    .join(' ')
+    .toLowerCase(),
+})
+
+const searchIndex = articles.map(toListItem)
+const displayItems = displayArticles.map(toListItem)
+---
+
+<div data-article-list>
+  <div class="divide-y divide-gray-200 dark:divide-gray-700 pb-2">
+    <div class="pt-6 pb-8 space-y-2 md:space-y-5">
+      <h1 class="text-5xl">{title}</h1>
+      <div class="relative max-w-lg">
+        <input
+          aria-label="Search articles"
+          type="text"
+          placeholder="Search articles"
+          data-article-search
+          class="block w-full px-4 py-2 text-gray-900 bg-white border border-gray-300 rounded-md dark:border-gray-900 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-800 dark:text-gray-100"
+        />
+        <svg
+          class="absolute w-5 h-5 text-gray-400 right-3 top-3 dark:text-gray-300"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          ></path>
+        </svg>
+      </div>
+    </div>
+    <ul data-article-items>
+      {displayItems.length === 0 && <li>No articles found.</li>}
+      {displayItems.map((item) => (
+        <li class="pt-3">
+          <article class="xl:grid xl:grid-cols-4 xl:items-baseline">
+            <dl>
+              <dt class="sr-only">Published on</dt>
+              <dd class="text-base leading-6 text-gray-500 dark:text-gray-400">
+                <time datetime={item.isoDate}>{item.displayDate}</time>
+              </dd>
+            </dl>
+            <div class="space-y-3 xl:col-span-3">
+              <h3 class="text-lg leading-8 tracking-tight">
+                <a href={item.url} class="dark:text-primary-400 dark:hover:text-primary-300">
+                  {item.title}
+                </a>
+              </h3>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <ul data-article-results hidden></ul>
+  </div>
+  {pagination && pagination.totalPages > 1 && (
+    <div data-article-pagination>
+      <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
+    </div>
+  )}
+  <script type="application/json" data-article-index set:html={JSON.stringify(searchIndex)} />
+</div>
+
+<script>
+  interface ArticleListItem {
+    url: string
+    title: string
+    isoDate: string
+    displayDate: string
+    searchText: string
+  }
+
+  const container = document.querySelector<HTMLElement>('[data-article-list]')
+  const searchInput = container?.querySelector<HTMLInputElement>('[data-article-search]')
+  const defaultList = container?.querySelector<HTMLElement>('[data-article-items]')
+  const resultsList = container?.querySelector<HTMLElement>('[data-article-results]')
+  const pagination = container?.querySelector<HTMLElement>('[data-article-pagination]')
+  const indexElement = container?.querySelector('[data-article-index]')
+  const searchIndex: ArticleListItem[] = JSON.parse(indexElement?.textContent ?? '[]')
+
+  const buildResultItem = (item: ArticleListItem) => {
+    const listItem = document.createElement('li')
+    listItem.className = 'pt-3'
+    listItem.innerHTML = `
+      <article class="xl:grid xl:grid-cols-4 xl:items-baseline">
+        <dl>
+          <dt class="sr-only">Published on</dt>
+          <dd class="text-base leading-6 text-gray-500 dark:text-gray-400"><time></time></dd>
+        </dl>
+        <div class="space-y-3 xl:col-span-3">
+          <h3 class="text-lg leading-8 tracking-tight">
+            <a class="dark:text-primary-400 dark:hover:text-primary-300"></a>
+          </h3>
+        </div>
+      </article>`
+    const time = listItem.querySelector('time')!
+    time.dateTime = item.isoDate
+    time.textContent = item.displayDate
+    const link = listItem.querySelector('a')!
+    link.href = item.url
+    link.textContent = item.title
+    return listItem
+  }
+
+  searchInput?.addEventListener('input', () => {
+    const searchText = searchInput.value.trim().toLowerCase()
+    const isSearching = searchText.length > 0
+    defaultList?.toggleAttribute('hidden', isSearching)
+    pagination?.toggleAttribute('hidden', isSearching)
+    resultsList?.toggleAttribute('hidden', !isSearching)
+    if (!isSearching || !resultsList) {
+      return
+    }
+    const matches = searchIndex.filter((item) => item.searchText.includes(searchText))
+    if (matches.length === 0) {
+      resultsList.replaceChildren(
+        Object.assign(document.createElement('li'), { textContent: 'No articles found.' })
+      )
+      return
+    }
+    resultsList.replaceChildren(...matches.map(buildResultItem))
+  })
+</script>

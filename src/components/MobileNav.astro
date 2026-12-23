@@ -1,0 +1,80 @@
+---
+import { headerNavLinks } from '@/data/headerNavLinks'
+---
+
+<div class="sm:hidden" data-mobile-nav>
+  <button
+    type="button"
+    class="w-8 h-8 ml-1 mr-1 rounded"
+    aria-label="Toggle Menu"
+    aria-expanded="false"
+    data-mobile-nav-toggle
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      class="text-gray-900 dark:text-gray-100"
+    >
+      <path
+        data-mobile-nav-open-icon
+        fill-rule="evenodd"
+        d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+        clip-rule="evenodd"
+      ></path>
+      <path
+        data-mobile-nav-close-icon
+        class="hidden"
+        fill-rule="evenodd"
+        d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+        clip-rule="evenodd"
+      ></path>
+    </svg>
+  </button>
+  <div
+    class="fixed w-full h-full mt-10 top-24 right-0 bg-gray-200 dark:bg-gray-900 opacity-95 z-10 transform ease-in-out duration-300 translate-x-full"
+    data-mobile-nav-panel
+  >
+    <button
+      type="button"
+      aria-label="Close menu"
+      class="fixed w-full h-full cursor-auto focus:outline-none"
+      data-mobile-nav-toggle
+    ></button>
+    <nav class="fixed h-full mt-8">
+      {headerNavLinks.map((link) => (
+        <div class="px-12 py-4">
+          <a
+            href={link.href}
+            class="text-2xl font-bold tracking-widest text-gray-900 dark:text-gray-100"
+          >
+            {link.title}
+          </a>
+        </div>
+      ))}
+    </nav>
+  </div>
+</div>
+
+<script>
+  const container = document.querySelector<HTMLElement>('[data-mobile-nav]')
+  const panel = container?.querySelector<HTMLElement>('[data-mobile-nav-panel]')
+  const menuButton = container?.querySelector<HTMLButtonElement>('button[aria-expanded]')
+  const openIcon = container?.querySelector('[data-mobile-nav-open-icon]')
+  const closeIcon = container?.querySelector('[data-mobile-nav-close-icon]')
+
+  const toggleMenu = () => {
+    const isOpen = menuButton?.getAttribute('aria-expanded') === 'true'
+    menuButton?.setAttribute('aria-expanded', String(!isOpen))
+    panel?.classList.toggle('translate-x-full', isOpen)
+    panel?.classList.toggle('translate-x-0', !isOpen)
+    openIcon?.classList.toggle('hidden', !isOpen)
+    closeIcon?.classList.toggle('hidden', isOpen)
+    // Stop the page behind the open menu from scrolling.
+    document.body.style.overflow = isOpen ? 'auto' : 'hidden'
+  }
+
+  container
+    ?.querySelectorAll('[data-mobile-nav-toggle]')
+    .forEach((button) => button.addEventListener('click', toggleMenu))
+</script>

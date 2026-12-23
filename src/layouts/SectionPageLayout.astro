@@ -1,0 +1,42 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import ScrollTop from '@/components/ScrollTop.astro'
+import HeaderImage from '@/components/HeaderImage.astro'
+import SectionMenu from '@/components/SectionMenu.astro'
+import type { SectionMenuItem } from '@/lib/getSectionMenu'
+
+/**
+ * Layout for a page in a section with a section menu, such as About, Competitions or Races.
+ * The `before` and `after` slots go above and below the Markdown content.
+ */
+interface Props {
+  title: string
+  header?: string
+  menu: SectionMenuItem[]
+  currentId: string
+}
+
+const { title, header, menu, currentId } = Astro.props
+---
+
+<BaseLayout title={title}>
+  <ScrollTop />
+  <article>
+    <header class="pb-12">
+      <PageTitle>{title}</PageTitle>
+      <HeaderImage header={header} alt={title} />
+    </header>
+
+    <div class="md:grid md:grid-cols-8 md:gap-x-6">
+      <div class="md:col-span-3 pb-6 md:pb-10">
+        <SectionMenu menu={menu} currentId={currentId} />
+      </div>
+      <div class="md:col-span-5 pb-8 prose dark:prose-dark">
+        <slot name="before" />
+        <slot />
+        <slot name="after" />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

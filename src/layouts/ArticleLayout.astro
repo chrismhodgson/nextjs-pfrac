@@ -1,0 +1,100 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from './BaseLayout.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import ScrollTop from '@/components/ScrollTop.astro'
+import Tag from '@/components/Tag.astro'
+import { formatDate } from '@/lib/formatDate'
+
+/**
+ * Layout for a news article, with tags and links to the previous and next articles.
+ */
+interface Props {
+  article: CollectionEntry<'articles'>
+  previousArticle?: CollectionEntry<'articles'>
+  nextArticle?: CollectionEntry<'articles'>
+}
+
+const { article, previousArticle, nextArticle } = Astro.props
+const { title, date, tags, summary } = article.data
+const headingClassName = 'text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400'
+const linkClassName = 'text-primary-500 hover:text-primary-600 dark:hover:text-primary-400'
+---
+
+<BaseLayout title={title} description={summary} publishedDate={date}>
+  <ScrollTop />
+  <article>
+    <div class="xl:divide-y xl:divide-gray-200 xl:dark:divide-gray-700">
+      <header class="pt-6 xl:pb-6">
+        <div class="space-y-1 text-center">
+          <dl class="space-y-10 pb-2">
+            <div>
+              <dt class="sr-only">Published on</dt>
+              <dd class="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
+                <time datetime={date.toISOString()}>
+                  {formatDate(date, {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </time>
+              </dd>
+            </div>
+          </dl>
+          <PageTitle>{title}</PageTitle>
+        </div>
+      </header>
+      <div
+        class="pb-8 divide-y divide-gray-200 xl:divide-y-0 dark:divide-gray-700 xl:grid xl:grid-cols-4 xl:gap-x-6"
+        style="grid-template-rows: auto 1fr"
+      >
+        <div class="xl:pb-0 xl:col-span-3 xl:row-span-2">
+          <div class="pt-10 pb-8 prose dark:prose-dark max-w-none">
+            <slot />
+          </div>
+        </div>
+
+        <footer>
+          <div class="text-sm font-medium leading-5 divide-gray-200 xl:divide-y dark:divide-gray-700 xl:col-start-1 xl:row-start-2">
+            {tags.length > 0 && (
+              <div class="py-4 xl:py-8">
+                <h2 class={headingClassName}>Tags</h2>
+                <div class="flex flex-wrap">
+                  {tags.map((tag) => (
+                    <Tag text={tag} />
+                  ))}
+                </div>
+              </div>
+            )}
+            {(previousArticle || nextArticle) && (
+              <div class="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
+                {previousArticle && (
+                  <div>
+                    <h2 class={headingClassName}>Previous Article</h2>
+                    <div class={linkClassName}>
+                      <a href={`/news/${previousArticle.id}`}>{previousArticle.data.title}</a>
+                    </div>
+                  </div>
+                )}
+                {nextArticle && (
+                  <div>
+                    <h2 class={headingClassName}>Next Article</h2>
+                    <div class={linkClassName}>
+                      <a href={`/news/${nextArticle.id}`}>{nextArticle.data.title}</a>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+          <div class="pt-4 xl:pt-8">
+            <a href="/news" class={linkClassName}>
+              &larr; Back to the news
+            </a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

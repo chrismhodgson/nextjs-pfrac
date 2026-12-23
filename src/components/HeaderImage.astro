@@ -1,0 +1,18 @@
+---
+/**
+ * Wide banner image at the top of a page. `header` is a path inside `public/static/images/headers`.
+ */
+interface Props {
+  header?: string
+  alt: string
+}
+
+const { header, alt } = Astro.props
+---
+
+<img
+  src={`/static/images/headers/${header || 'default.jpg'}`}
+  width="1024"
+  height="210"
+  alt={alt}
+/>

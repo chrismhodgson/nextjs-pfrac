@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import ArticleList from '@/components/ArticleList.astro'
+import { getPublishedArticles } from '@/lib/getPublishedArticles'
+import { siteMetadata } from '@/data/siteMetadata'
+import { ARTICLES_PER_PAGE } from '@/data/articlesPerPage'
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles()
+  const totalPages = Math.ceil(articles.length / ARTICLES_PER_PAGE)
+  return Array.from({ length: totalPages }, (_, pageIndex) => ({
+    params: { page: String(pageIndex + 1) },
+    props: { articles, currentPage: pageIndex + 1, totalPages },
+  }))
+}
+
+interface Props {
+  articles: CollectionEntry<'articles'>[]
+  currentPage: number
+  totalPages: number
+}
+
+const { articles, currentPage, totalPages } = Astro.props
+const displayArticles = articles.slice(
+  ARTICLES_PER_PAGE * (currentPage - 1),
+  ARTICLES_PER_PAGE * currentPage
+)
+---
+
+<BaseLayout title={`News - page ${currentPage} - ${siteMetadata.title}`}>
+  <ArticleList
+    title="News"
+    articles={articles}
+    displayArticles={displayArticles}
+    pagination={{ currentPage, totalPages }}
+  />
+</BaseLayout>

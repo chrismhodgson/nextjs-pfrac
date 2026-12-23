@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Tag from '@/components/Tag.astro'
+import { getPublishedArticles } from '@/lib/getPublishedArticles'
+import { getTagCounts } from '@/lib/getTagCounts'
+import { siteMetadata } from '@/data/siteMetadata'
+
+const tagCounts = getTagCounts(await getPublishedArticles())
+const sortedTags = Object.keys(tagCounts).sort(
+  (firstTag, secondTag) => tagCounts[secondTag] - tagCounts[firstTag]
+)
+---
+
+<BaseLayout title={`Tags - ${siteMetadata.title}`}>
+  <div class="flex flex-col items-start justify-start divide-y divide-gray-200 dark:divide-gray-700 md:justify-center md:items-center md:divide-y-0 md:flex-row md:space-x-6 md:mt-24">
+    <div class="pt-6 pb-8 space-x-2 md:space-y-5">
+      <h1 class="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 md:border-r-2 md:border-gray-200 md:px-6">
+        Tags
+      </h1>
+    </div>
+    <div class="flex flex-wrap max-w-lg">
+      {sortedTags.length === 0 && 'No tags found.'}
+      {sortedTags.map((tag) => (
+        <div class="mt-2 mb-2 mr-5">
+          <Tag text={tag} />
+          <a
+            href={`/tags/${tag}`}
+            class="-ml-2 text-sm font-semibold text-gray-600 uppercase dark:text-gray-300"
+          >
+            {` (${tagCounts[tag]})`}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

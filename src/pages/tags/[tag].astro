@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import ArticleList from '@/components/ArticleList.astro'
+import { getPublishedArticles } from '@/lib/getPublishedArticles'
+import { getTagCounts } from '@/lib/getTagCounts'
+import { kebabCase } from '@/lib/kebabCase'
+import { siteMetadata } from '@/data/siteMetadata'
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles()
+  return Object.keys(getTagCounts(articles)).map((tag) => ({
+    params: { tag },
+    props: {
+      articles: articles.filter((article) =>
+        article.data.tags.map((articleTag) => kebabCase(articleTag)).includes(tag)
+      ),
+    },
+  }))
+}
+
+interface Props {
+  articles: CollectionEntry<'articles'>[]
+}
+
+const { tag } = Astro.params
+const { articles } = Astro.props
+const title = tag[0].toUpperCase() + tag.slice(1)
+---
+
+<BaseLayout title={`${title} - ${siteMetadata.title}`}>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={`${title} - RSS feed`}
+    href={`/tags/${tag}/feed.xml`}
+  />
+  <ArticleList title={`Tagged: ${title}`} articles={articles} />
+</BaseLayout>
