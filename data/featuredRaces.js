@@ -5,6 +5,8 @@ const featuredRaces = [
     category: 'Fell',
     distance: '6.4km',
     month: 'March - September',
+    startMonth: 3,
+    endMonth: 9,
   },
   {
     href: '/races/hartcliff-hill',
@@ -12,6 +14,8 @@ const featuredRaces = [
     category: 'Fell',
     distance: '7.4km',
     month: 'April',
+    startMonth: 4,
+    endMonth: 4,
   },
   {
     href: '/races/barnsley-boundary-relay',
@@ -19,6 +23,8 @@ const featuredRaces = [
     category: 'Multi-terrain',
     distance: '115km (10 legs)',
     month: 'June',
+    startMonth: 6,
+    endMonth: 6,
   },
   {
     href: '/races/penistone-10k',
@@ -26,6 +32,8 @@ const featuredRaces = [
     category: 'Road',
     distance: '10km',
     month: 'June',
+    startMonth: 6,
+    endMonth: 6,
   },
   {
     href: '/races/thurlstone-chase',
@@ -33,6 +41,8 @@ const featuredRaces = [
     category: 'Fell',
     distance: '6.75km',
     month: 'July',
+    startMonth: 7,
+    endMonth: 7,
   },
   {
     href: '/races/ambles-revenge',
@@ -40,6 +50,8 @@ const featuredRaces = [
     category: 'Trail',
     distance: '12.5km',
     month: 'December',
+    startMonth: 12,
+    endMonth: 12,
   },
 ]
 
