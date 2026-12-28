@@ -1,5 +1,5 @@
 ---
-start_date_time: Monday 28 December 2026 at 10:30
+start_date_time: Date tbc in December 2027 at 10:30
 organiser: Steve Dickinson (steve@osi.uk.com) – 07850 445613
 strava_url: https://www.strava.com/segments/33486757/embed
 header: races/ambles-revenge.jpg
@@ -20,15 +20,13 @@ The race has chip timing, and there is a gift for all entrants.
 
 #### Entry
 
-[![Enter now](https://pfrac.co.uk/static/images/enter-now-button.png)](https://racebest.com/races/c448w)
-
 Pre-entry fees: £14 for EA registered runners and £16 for non-EA registered. Entries on the day if the race limit of 350 is not reached for an additional £2.  Please note this race has sold out well before the date in recent years.
 
-The race is run under UK Athletics rules of competition ([Trail Running Association](https://www.tra-uk.org/organisers) permit no 8880). Minimum age to enter is 17 on the day of the race.
+The race is run under UK Athletics rules of competition ([Trail Running Association](https://www.tra-uk.org/organisers) permit no tbc). Minimum age to enter is 17 on the day of the race.
 
 #### Registration
 
-Registration and number collection from 09:00 at Rafters Bar, adjoined to the Waggon & Horses, Oxspring, S36 8YQ.
+Registration and number collection from 09:00 at Rafters Bar, adjoined to the [Waggon & Horses](https://www.google.com/maps/place/The+Waggon+%26+Horses/@53.5137863,-1.5952244,684m/data=!3m2!1e3!4b1!4m6!3m5!1s0x48797d013fbd74c5:0x326af02de12911a!8m2!3d53.5137863!4d-1.5926495!16s%2Fg%2F1tdjwjmr?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D), Oxspring, S36 8YQ.
 
 #### Results
 
@@ -62,6 +60,7 @@ Registration and number collection from 09:00 at Rafters Bar, adjoined to the Wa
 [2023](https://racebest.com/results/xcr4y)
 [2024](https://racebest.com/results/yy897)
 [2025](https://racebest.com/results/qr4t8)
+[2026](https://racebest.com/results/c448w)
 
 #### Course Records
 
